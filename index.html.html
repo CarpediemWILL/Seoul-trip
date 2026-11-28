@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Love in Seoul｜首爾5天4夜</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Huninn&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#FFFCF6;--ink:#3E3A39;--coral:#F2A497;--yellow:#F6D27A;--sky:#A8D3E6;--green:#B9DAA5;--r:24px;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);height:auto}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Huninn","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.6;font-size:16px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--paper);z-index:30}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--paper);border-bottom:3px solid var(--ink);display:flex;gap:8px;padding:10px 12px;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:4px 14px;border:3px solid var(--ink);border-radius:999px;background:var(--paper)}
+nav a:nth-child(4n+1){background:var(--coral)}nav a:nth-child(4n+2){background:var(--yellow)}nav a:nth-child(4n+3){background:var(--sky)}nav a:nth-child(4n){background:var(--green)}
+nav a:active{transform:scale(.92)}
+main{max-width:640px;margin:0 auto;padding:0 16px 48px}
+section{margin-top:36px}
+h2{font-size:22px;margin:0 0 14px;display:flex;align-items:center;gap:8px}
+h2::before{content:"";width:14px;height:14px;border:3px solid var(--ink);border-radius:50%;background:var(--coral)}
+.card{background:var(--paper);border:3px solid var(--ink);border-radius:var(--r);padding:16px}
+.hero{margin-top:18px;background:var(--sky);border:3px solid var(--ink);border-radius:32px;overflow:hidden;text-align:center}
+.hero svg{display:block;width:100%;height:auto}
+.hero .txt{background:var(--paper);border-top:3px solid var(--ink);padding:16px}
+.hero h1{margin:0;font-size:30px;line-height:1.25}
+.hero p{margin:6px 0 0;font-size:14px}
+.count{display:flex;gap:8px;justify-content:center;margin-top:14px}
+.count div{flex:1;max-width:76px;border:3px solid var(--ink);border-radius:18px;padding:6px 0;background:var(--yellow)}
+.count div:nth-child(2){background:var(--coral)}.count div:nth-child(3){background:var(--green)}.count div:nth-child(4){background:var(--sky)}
+.count b{display:block;font-size:26px;line-height:1.1}.count span{font-size:12px}
+#cdnote{margin-top:8px;font-size:13px}
+.flight{display:grid;gap:14px}
+.fl{position:relative}
+.fl .lab{display:inline-block;border:3px solid var(--ink);border-radius:999px;padding:0 12px;font-size:13px;background:var(--yellow)}
+.fl.back .lab{background:var(--green)}
+.route{display:flex;align-items:center;justify-content:space-between;margin:10px 0 4px;text-align:center}
+.route b{font-size:30px;display:block;line-height:1.1}.route small{font-size:12px}
+.route .mid{flex:1;padding:0 8px}
+.route .mid svg{width:100%;height:24px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;font-size:13px;margin-top:8px}
+.meta span{border:3px solid var(--ink);border-radius:12px;padding:0 10px;background:var(--paper)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;width:68px;border:3px solid var(--ink);border-radius:20px;background:var(--paper);color:var(--ink);font:inherit;padding:6px 0;cursor:pointer;text-align:center}
+.tab b{display:block;font-size:22px;line-height:1.1}.tab span{font-size:12px}
+.tab[aria-selected=true]{background:var(--c);animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{0%{transform:scale(.8) translateY(6px)}60%{transform:scale(1.14) translateY(-4px)}100%{transform:scale(1)}}
+.dayhead{border:3px solid var(--ink);border-radius:var(--r);padding:12px 16px;background:var(--c);margin-bottom:16px}
+.dayhead h3{margin:0;font-size:20px}.dayhead p{margin:0;font-size:13px}
+.tl{list-style:none;margin:0;padding:0 0 0 20px;position:relative}
+.tl::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;border-left:3px dashed var(--ink)}
+.tl li{position:relative;margin-bottom:14px;animation:rise .45s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(var(--i)*60ms)}
+.tl li::before{content:"";position:absolute;left:-22px;top:14px;width:14px;height:14px;border:3px solid var(--ink);border-radius:50%;background:var(--c)}
+@keyframes rise{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:none}}
+.tl .time{display:inline-block;font-size:14px;border:3px solid var(--ink);border-radius:999px;padding:0 12px;background:var(--c);margin-bottom:-8px;position:relative;z-index:1;margin-left:12px}
+.tl .box{border:3px solid var(--ink);border-radius:var(--r);padding:16px 14px 10px}
+.tl .box p{margin:0 0 6px}
+.tl .sub{font-size:13px}
+.tag{display:inline-block;font-size:12px;border:2px solid var(--ink);border-radius:999px;padding:0 10px;margin:2px 4px 2px 0}
+.t-metro{background:var(--sky)}.t-taxi{background:var(--yellow)}.t-walk{background:var(--green)}.t-arex{background:var(--coral)}.t-bus{background:var(--sky)}
+.t-food{background:var(--paper)}
+.todo{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.todo label{display:flex;align-items:flex-start;gap:12px;border:3px solid var(--ink);border-radius:18px;padding:9px 12px;cursor:pointer;background:var(--paper)}
+.todo input{appearance:none;-webkit-appearance:none;flex:none;width:26px;height:26px;margin:0;border:3px solid var(--ink);border-radius:9px;background:var(--paper);position:relative;cursor:pointer}
+.todo input:checked{background:var(--green);animation:pop .4s}
+.todo input:checked::after{content:"";position:absolute;left:6px;top:1px;width:7px;height:13px;border:solid var(--ink);border-width:0 3px 3px 0;transform:rotate(45deg)}
+.todo input:checked+span{text-decoration:line-through;opacity:.55}
+.todo a{color:var(--ink)}
+.prog{height:18px;border:3px solid var(--ink);border-radius:999px;overflow:hidden;margin:0 0 12px;background:var(--paper)}
+.prog i{display:block;height:100%;width:0;background:var(--coral);transition:width .4s}
+h4{margin:18px 0 8px;font-size:17px;display:inline-block;border:3px solid var(--ink);border-radius:999px;padding:0 14px;background:var(--yellow)}
+.kv{display:grid;gap:8px;font-size:14px}
+.kv p{margin:0}.kv b{background:var(--yellow);padding:0 6px;border-radius:8px}
+.cost{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+.cost td{padding:4px 0;border-bottom:2px dashed var(--ink)}.cost td:last-child{text-align:right}
+.cost tr:last-child td{border-bottom:0;font-size:17px}
+button.reveal{font:inherit;border:3px solid var(--ink);border-radius:999px;background:var(--coral);color:var(--ink);padding:2px 16px;cursor:pointer}
+button.reveal:active{transform:scale(.92)}
+.warn{background:var(--yellow);border:3px solid var(--ink);border-radius:var(--r);padding:12px 16px;font-size:14px;margin-top:12px}
+footer{text-align:center;font-size:13px;padding:12px 0 8px}
+footer svg{width:120px;height:auto}
+.float{animation:float 4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.float2{animation:float 5.5s ease-in-out infinite reverse;transform-box:fill-box;transform-origin:center}
+.drift{animation:drift 14s ease-in-out infinite alternate}
+.snow circle{animation:fall 7s linear infinite}
+.snow circle:nth-child(2n){animation-duration:9s;animation-delay:-3s}.snow circle:nth-child(3n){animation-duration:6s;animation-delay:-5s}
+.sway{animation:sway 3s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
+@keyframes drift{from{transform:translateX(-14px)}to{transform:translateX(18px)}}
+@keyframes fall{from{transform:translateY(-20px)}to{transform:translateY(260px)}}
+@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.maps{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.maps a{display:block;text-align:center;text-decoration:none;color:var(--ink);border:3px solid var(--ink);border-radius:20px;padding:10px 6px;font-size:14px}
+.maps a:active{transform:scale(.94)}
+.maps small{display:block;font-size:11px}
+details.shop{border:3px solid var(--ink);border-radius:var(--r);margin-bottom:12px;background:var(--paper);overflow:hidden}
+details.shop summary{cursor:pointer;padding:12px 16px;font-size:18px;background:var(--c);list-style:none}
+details.shop summary::-webkit-details-marker{display:none}
+details.shop summary::after{content:"＋";float:right}
+details.shop[open] summary::after{content:"－"}
+details.shop[open] .items{animation:rise .4s cubic-bezier(.3,1.5,.5,1)}
+.items{padding:6px 16px 12px}
+.it{padding:8px 0;border-bottom:2px dashed var(--ink);font-size:14px}
+.it:last-child{border-bottom:0}
+.it b{font-size:15px}
+.it span{display:block;font-size:12px}
+#todayBtn{position:fixed;right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);z-index:25;font:inherit;font-size:15px;color:var(--ink);background:var(--coral);border:3px solid var(--ink);border-radius:999px;padding:8px 18px;cursor:pointer}
+#todayBtn:active{transform:scale(.9)}
+#toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 72px);transform:translateX(-50%) scale(.8);opacity:0;pointer-events:none;z-index:25;background:var(--yellow);border:3px solid var(--ink);border-radius:18px;padding:6px 16px;font-size:14px;white-space:nowrap;transition:opacity .25s,transform .35s cubic-bezier(.3,1.6,.5,1)}
+#toast.on{opacity:1;transform:translateX(-50%) scale(1)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav aria-label="主選單">
+<a href="#top">首頁</a><a href="#flight">航班</a><a href="#days">行程</a><a href="#shop">逛街</a><a href="#todo">待辦</a><a href="#stay">住宿</a><a href="#before">出發前</a><a href="#pack">行李</a>
+</nav>
+<main id="top">
+
+<div class="hero">
+<svg viewBox="0 0 400 260" role="img" aria-label="首爾插圖：南山塔、韓屋屋簷、飛機與飄雪">
+<rect width="400" height="260" fill="#A8D3E6"/>
+<circle cx="320" cy="58" r="30" fill="#F6D27A" stroke="#3E3A39" stroke-width="3"/>
+<g class="drift"><path d="M40 70h70a16 16 0 0 0 0-32 22 22 0 0 0-42-4 18 18 0 0 0-28 36z" fill="#FFFCF6" stroke="#3E3A39" stroke-width="3"/></g>
+<g class="drift" style="animation-duration:18s"><path d="M230 120h60a13 13 0 0 0 0-26 18 18 0 0 0-34-3 15 15 0 0 0-26 29z" fill="#FFFCF6" stroke="#3E3A39" stroke-width="3"/></g>
+<path d="M0 190q60-50 120-20t110-15 100 15 70-10v100H0z" fill="#B9DAA5" stroke="#3E3A39" stroke-width="3"/>
+<!-- N Seoul Tower -->
+<g stroke="#3E3A39" stroke-width="3" stroke-linejoin="round">
+<path d="M262 92v-22" fill="none"/><path d="M262 70v-14" fill="none"/>
+<rect x="248" y="92" width="28" height="18" rx="9" fill="#F2A497"/>
+<path d="M255 110l-4 80h22l-4-80z" fill="#FFFCF6"/>
+<path d="M232 190l8-14h44l8 14z" fill="#F6D27A"/></g>
+<!-- hanok roof -->
+<g stroke="#3E3A39" stroke-width="3" stroke-linejoin="round">
+<rect x="68" y="160" width="130" height="62" fill="#FFFCF6"/>
+<rect x="88" y="172" width="22" height="50" fill="#F2A497"/><rect x="124" y="172" width="22" height="50" fill="#F2A497"/><rect x="160" y="172" width="22" height="50" fill="#F2A497"/>
+<path d="M44 160q40 4 56-26h-0q16 0 33-12 17 12 33 12 16 30 56 26-30 14-89 12-59 2-89-12z" fill="#3E3A39"/>
+<path d="M60 144q36-6 73-26 37 20 73 26" fill="none" stroke="#F6D27A" stroke-width="5"/>
+</g>
+<rect x="0" y="222" width="400" height="38" fill="#FFFCF6" stroke="#3E3A39" stroke-width="3"/>
+<g class="float"><g stroke="#3E3A39" stroke-width="3" stroke-linejoin="round">
+<path d="M80 96q0-9 12-9h50l-8-20h12l16 20h24q10 0 10 8t-10 8H92q-12 0-12-7z" fill="#FFFCF6"/>
+<path d="M112 100l-14 22h14l22-22z" fill="#F2A497"/><circle cx="104" cy="94" r="3" fill="#A8D3E6"/><circle cx="120" cy="94" r="3" fill="#A8D3E6"/><circle cx="136" cy="94" r="3" fill="#A8D3E6"/></g></g>
+<g class="snow" fill="#FFFCF6" stroke="#3E3A39" stroke-width="1.5"><circle cx="30" cy="0" r="4"/><circle cx="80" cy="-60" r="3"/><circle cx="140" cy="-20" r="4"/><circle cx="200" cy="-80" r="3"/><circle cx="250" cy="-30" r="4"/><circle cx="300" cy="-100" r="3"/><circle cx="350" cy="-10" r="4"/><circle cx="380" cy="-70" r="3"/></g>
+<g class="sway"><path d="M330 190v-30" stroke="#3E3A39" stroke-width="3"/><path d="M330 168l-18 14h36z M330 150l-14 14h28z" fill="#B9DAA5" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round"/></g>
+<text x="24" y="246" font-size="15" fill="#3E3A39" font-family="Huninn,sans-serif">❄ 2026.12.07 – 12.11 ❄</text>
+</svg>
+<div class="txt">
+<h1>Love in Seoul</h1>
+<p>首爾 5 天 4 夜・哲維 ＆ 欣柔</p>
+<div class="count" aria-live="polite"><div><b id="d">–</b><span>天</span></div><div><b id="h">–</b><span>時</span></div><div><b id="m">–</b><span>分</span></div><div><b id="s">–</b><span>秒</span></div></div>
+<div id="cdnote">距離出發（12/7 03:00 送機）</div>
+</div>
+</div>
+
+<section id="flight">
+<h2>航班資訊</h2>
+<div class="flight">
+<div class="card fl"><span class="lab">去程 12/7（一）</span>
+<div class="route"><div><b>TPE</b><small>桃園 T2</small><br><b style="font-size:20px">07:05</b></div><div class="mid"><svg viewBox="0 0 100 24"><path d="M2 12h84" stroke="#3E3A39" stroke-width="3" stroke-dasharray="6 5"/><path d="M80 4l16 8-16 8 4-8z" fill="#F2A497" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round"/></svg><small>BR170</small></div><div><b>ICN</b><small>仁川 T1</small><br><b style="font-size:20px">10:30</b></div></div>
+<div class="meta"><span>長榮航空</span><span>04:05 抵達機場</span></div></div>
+<div class="card fl back"><span class="lab">回程 12/11（五）</span>
+<div class="route"><div><b>ICN</b><small>仁川 T1</small><br><b style="font-size:20px">19:45</b></div><div class="mid"><svg viewBox="0 0 100 24"><path d="M2 12h84" stroke="#3E3A39" stroke-width="3" stroke-dasharray="6 5"/><path d="M80 4l16 8-16 8 4-8z" fill="#B9DAA5" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round"/></svg><small>BR159</small></div><div><b>TPE</b><small>桃園 T2</small><br><b style="font-size:20px">21:40</b></div></div>
+<div class="meta"><span>長榮航空</span><span>16:30 抵達機場</span><span>先辦退稅</span></div></div>
+</div>
+</section>
+
+<section id="days">
+<h2>每日行程</h2>
+<div class="tabs" id="tabs" role="tablist"></div>
+<div id="dayview" aria-live="polite"></div>
+</section>
+
+<section id="shop">
+<h2>逛街清單與地圖</h2>
+<div class="maps" id="maps"></div>
+<div id="shopWrap"></div>
+<div class="warn">🕓 營業時間為韓國時間，出發前建議再用 Naver 地圖確認。</div>
+</section>
+
+<section id="todo">
+<h2>待辦清單</h2>
+<div class="prog"><i id="bar"></i></div>
+<ul class="todo" id="todoList"></ul>
+<h4>旅費統計</h4>
+<div class="card"><table class="cost" id="cost"></table></div>
+</section>
+
+<section id="stay">
+<h2>住宿資訊</h2>
+<div class="card kv">
+<p><b>仙子之家 Seonja House</b>（2F・SJ House）</p>
+<p>📍 Seoul Mapo-gu Changjeon-dong 4-9（麻浦區昌前路 4-9）</p>
+<p>🕓 12/7 16:00 後入住，當天下午 2 點左右會通知</p>
+<p>🧳 12/11 11:00 前退房，行李可寄放於大樓 1、2 樓之間</p>
+<p>🚇 弘益大學站 6 號出口（239）步行 5–6 分；新村站 8 號出口（240）步行 8 分</p>
+<p>🚕 告訴司機「麻浦區 Changjeon-dong 4-9」，位於 A slice 大樓對面</p>
+<p>🔑 行李寄放密碼　<button class="reveal" id="rv">點一下顯示</button></p>
+<p id="codes" hidden>大樓密碼：5631*　鎖的密碼：2222</p>
+</div>
+</section>
+
+<section id="before">
+<h2>出發前清單</h2>
+<div class="card kv">
+<p><b>入境前 72 小時</b>填寫電子入境卡 e-Arrival Card，並登錄 eSIM</p>
+<p><b>出關</b>事先申請 Smartpass app</p>
+<p><b>手提行李</b>經濟艙 1 件上限 7 公斤，23×36×56 公分；隨身小包 40×30×10 公分</p>
+<p><b>行動電源</b>只能隨身、不可託運、機上不能充電；每人限 2 個，需有清楚標示</p>
+<p><b>液體</b>隨身每瓶 ≤100ml，裝進 1 公升透明夾鏈袋；託運單件 ≤500ml</p>
+<p><b>託運</b>單件三邊總和 ≤158 公分，免費額度依票種而定，請再確認</p>
+</div>
+<div class="warn">🔔 12/10 要早起（07:30 出發），12/9 晚上記得早點休息。</div>
+</section>
+
+<section id="pack">
+<h2>行李清單</h2>
+<div id="packWrap"></div>
+</section>
+
+<button id="todayBtn" type="button" aria-label="跳到今天的行程">📅 今天</button>
+<div id="toast" role="status"></div>
+<footer>
+<svg viewBox="0 0 120 50"><g stroke="#3E3A39" stroke-width="3" stroke-linejoin="round"><path d="M10 40q50-40 100 0z" fill="#F2A497"/><circle cx="60" cy="14" r="8" fill="#F6D27A"/></g></svg>
+<div>一路平安・玩得開心 ❄</div>
+</footer>
+</main>
+
+<script>
+const T={metro:['地鐵','t-metro'],taxi:['Uber','t-taxi'],walk:['步行','t-walk'],arex:['AREX','t-arex'],bus:['公車','t-bus'],car:['接送','t-taxi'],food:['美食','t-food']};
+const COLORS=['var(--coral)','var(--yellow)','var(--sky)','var(--green)','var(--coral)'];
+// [time,title,sub,[ [type,text],... ]]
+const DAYS=[
+{d:'12/7',w:'一',n:'明洞',t:[
+['03:00','哲維家出發','',[['car','Klook 送機']]],
+['04:05','抵達桃園機場 T2','辦理報到'],
+['07:05','飛機起飛 🛫','BR170'],
+['10:30','仁川機場 T1 降落 🛬',''],
+['12:00','出關＋申請 SES','',[['arex','AREX 普通列車 90 分｜現場購票・信用卡'],['walk','弘大入口站 6 號出口＋步行']]],
+['13:45','抵達民宿・寄放行李',''],
+['14:15','出發前往明洞','單程票需退押金',[['metro','240 新村 → 203 乙支路3街 10 號出口 30 分']]],
+['14:45','🍽️ 午餐：護心肉','現場候位',[['metro','203 乙支路3街 → 202 乙支路1街 6 號出口 20 分']]],
+['17:00 – 19:45','逛明洞','換錢所・辦 Check in Seoul（樂天免稅店 1 樓；NyuNyu）・Nun 廣場龍鬚糖小哥（19:00–20:00 休息）・明洞聖堂・晚餐街頭挑選'],
+['20:00','明洞亂打秀 1.5 小時','KKday 訂票'],
+['21:30','繼續逛明洞，回民宿','',[['metro','202 乙支路1街 → 240 新村 7 號出口 30 分']]]]},
+{d:'12/8',w:'二',n:'樂天世界',t:[
+['09:30','出發前往樂天世界','',[['metro','240 新村 → 216 蠶室 55 分（尖峰）'],['taxi','Uber 40 分']]],
+['10:00','樂天世界','KKday 訂票・10:00 營業・含民俗博物館'],
+['午餐','🍽️ 樂天世界內挑選',''],
+['晚上','樂天聖誕市集','11:30–22:00・Klook 預約 19:00。樂天世界 mall 22:00 休息・世界塔樂天免稅店 19:30 休息'],
+['晚餐','🍽️ 聖誕市集挑選',''],
+['22:00','回民宿','',[['metro','216 蠶室 → 240 新村 7 號出口 55 分'],['taxi','Uber 40 分']]]]},
+{d:'12/9',w:'三',n:'韓方・聖水',t:[
+['09:30','出發','',[['metro','240 新村 → 201 市廳轉乘 → 125 祭基洞 45 分（尖峰）']]],
+['10:15','藥令市場＋首爾韓方振興中心','現場購票・10:00–17:00',[['walk','走路＋地鐵 211-3 龍頭 → 211 聖水 30 分']]],
+['12:30','逛聖水洞','🍽️ 午餐：街頭挑選、韓貞仙、Milky shop、Rafre fruit（比較遠）',[['metro','211 聖水 → 219 三成 45 分'],['taxi','Uber 20 分']]],
+['19:00','Starfield 星空圖書館','10:30–22:00・🍽️ 晚餐：街頭挑選、Doredore Coex 店（21:30 休息）'],
+['晚上','回民宿','🔔 早點休息，隔天要早起',[['metro','219 三成 → 240 新村 7 號出口 65 分'],['taxi','Uber 45 分']]]]},
+{d:'12/10',w:'四',n:'景福宮',t:[
+['07:30','出發','',[['metro','240 新村 → 203 乙支路3街轉乘 → 327 景福宮站 1 號出口 40 分'],['taxi','Uber 20 分']]],
+['08:00','明月閣：租韓服＋梳化 1.5 小時','',[['walk','步行 15 分']]],
+['10:00','興禮門前廣場 換崗儀式','20 分鐘'],
+['10:30','景福宮拍攝 60 分','北村韓屋村・民俗博物館・還韓服・🍽️ 早午餐：街頭挑選、waffle shop'],
+['午後','前往 LOL Park','',[['bus','景福宮站 2 號出口：7016／1711／7022／7018／7212 → 世宗文化會館站 20 分']]],
+['14:00','LOL Park','1–1.5 小時'],
+['16:00','🍽️ 陳玉華奶奶一隻雞／孔陵一隻雞／鐘路雞林蒜蓉辣雞湯（三選一）','',[['metro','131 鐘閣 → 129 鐘路5街 5 號出口 20 分']]],
+['接著','前往望遠','',[['metro','421 東大門 → 628 三角地轉乘 → 621 望遠 2 號出口 55 分'],['taxi','Uber 40 分']]],
+['19:00','望遠市場・漢江貓咪・望遠漢江公園・首爾軍艦公園','🍽️ 晚餐：街頭挑選、糖餅。汗蒸幕視狀況：①弘大 24 小時火龍浴（走路 15 分到民宿）②東廟 sparex（Uber 40 分）'],
+['22:30','回民宿','',[['taxi','Uber 20 分']]]]},
+{d:'12/11',w:'五',n:'弘大・回家',t:[
+['09:30','退房出發','11:00 前退房，行李可寄放民宿',[['walk','步行 15 分']]],
+['10:00','逛弘大','T1 base camp 24hr・AK plaza・🍽️ 午餐：花蟹世界、超市水果'],
+['15:00','民宿拿行李','',[['arex','弘大入口站搭 AREX 普通列車 90 分｜現場購票']]],
+['16:30','抵達仁川機場 T1','先辦退稅'],
+['19:45','飛機起飛 🛫','BR159'],
+['21:40','桃園機場 T2 降落 🛬',''],
+['22:30','前往欣柔家 🏠','',[['car','Klook 接機']]],
+['23:30','前往哲維家 🏠','',[['taxi','Uber']]]]}
+];
+const TODO=[['Smartpass 事先 app 申請（出關時使用）',0],['明洞 弘大 聖水 逛街攻略',1],['入境前 72 小時：填寫電子入境卡 e-Arrival Card',0,'https://www.e-arrivalcard.go.kr/portal/main/index.do'],['入境前 72 小時：登錄 eSIM',0],['購買 eSIM',1],['設定 Uber',1],['旅平險：哲維',1],['旅平險：欣柔',1],['訂機場接送',1],['韓國訂房',1],['外送 app 地址設定：外送的民族',1],['出入境規定・行李規定・行動電源規定',1],['學拍照',0]];
+const COST=[['計程車（送機＋接機）',1691],['機票 ×2',22844],['民宿',17224],['樂天世界門票 ×2',1586],['明洞亂打秀 ×2',2670],['eSIM ×2',660],['旅平險不便險（南山）×2',2412],['明月閣拍攝訂金',3056]];
+const PACK={'衣物':['運動鞋','內褲 ___ 件','長袖內衣 ___ 件（含 V 領白色內衣）','褲子 ___ 件','襪子（含白色長襪）','室外拖鞋','毛帽','口罩','外套','手套','壓縮袋','摺疊傘','隱形眼鏡'],'盥洗':['洗面乳','牙刷','牙膏','牙線','衛生紙','濕紙巾'],'藥品':['Acetaminophen','Cetirizine','Dimenhydrinate','Dextromethorphan','止痛藥膏','平胃散','葛根湯','氣喘噴劑','薄荷棒','護唇膏','眼藥水'],'3C':['轉接頭','秤重器','GoUltra','刮鬍刀（放隨身行李）','行動電源'],'重要文件':['手札','購物袋','護身符','護照','手機','錢包']};
+const $=s=>document.querySelector(s);
+let store={};try{store=JSON.parse(localStorage.getItem('seoul')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('seoul',JSON.stringify(store))}catch(e){}};
+// tabs
+const tabs=$('#tabs');
+DAYS.forEach((D,i)=>{const b=document.createElement('button');b.className='tab';b.role='tab';b.style.setProperty('--c',COLORS[i]);b.innerHTML=`<span>${D.d}</span><b>${D.w}</b><span>${D.n.slice(0,4)}</span>`;b.onclick=()=>show(i);tabs.appendChild(b)});
+function show(i){
+ [...tabs.children].forEach((b,j)=>b.setAttribute('aria-selected',j===i));
+ const D=DAYS[i],c=COLORS[i];
+ let h=`<div class="dayhead" style="--c:${c}"><h3>Day ${i+1}｜${D.d}（${D.w}）${D.n}</h3><p>${D.t.length} 個行程</p></div><ul class="tl" style="--c:${c}">`;
+ D.t.forEach((x,k)=>{h+=`<li style="--i:${k}"><span class="time">${x[0]}</span><div class="box"><p>${x[1]}</p>${x[2]?`<p class="sub">${x[2]}</p>`:''}${(x[3]||[]).map(g=>`<span class="tag ${T[g[0]][1]}"><b>${T[g[0]][0]}</b> ${g[1]}</span>`).join('')}</div></li>`});
+ $('#dayview').innerHTML=h+'</ul>';
+ tabs.children[i].scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});
+}
+// default: today if in range
+const today=new Date(),md=(today.getMonth()+1)+'/'+today.getDate();
+show(Math.max(0,DAYS.findIndex(D=>D.d===md)));
+// checklists
+function mk(list,prefix,ul,cb){list.forEach((x,i)=>{const id=prefix+i,li=document.createElement('li');const txt=Array.isArray(x)?x[0]:x;const link=Array.isArray(x)&&x[2];
+ const on=id in store?store[id]:(Array.isArray(x)&&x[1]===1);
+ li.innerHTML=`<label><input type="checkbox" ${on?'checked':''}><span>${link?`<a href="${link}" target="_blank" rel="noopener">${txt}</a>`:txt}</span></label>`;
+ li.querySelector('input').onchange=e=>{store[id]=e.target.checked;save();cb&&cb()};ul.appendChild(li)})}
+const prog=()=>{const a=[...document.querySelectorAll('#todoList input')];$('#bar').style.width=(a.filter(i=>i.checked).length/a.length*100)+'%'};
+mk(TODO,'t',$('#todoList'),prog);prog();
+$('#cost').innerHTML=COST.map(c=>`<tr><td>${c[0]}</td><td>${c[1].toLocaleString()}</td></tr>`).join('')+`<tr><td><b>合計（TWD）</b></td><td><b>${COST.reduce((a,c)=>a+c[1],0).toLocaleString()}</b></td></tr>`;
+Object.entries(PACK).forEach(([k,v],n)=>{const w=document.createElement('div');w.innerHTML=`<h4 style="background:${COLORS[n%4]}">${k}</h4>`;const ul=document.createElement('ul');ul.className='todo';w.appendChild(ul);mk(v,'p'+n+'_',ul);$('#packWrap').appendChild(w)});
+$('#rv').onclick=()=>{const c=$('#codes');c.hidden=!c.hidden;$('#rv').textContent=c.hidden?'點一下顯示':'收起來'};
+// maps + shopping
+const MAPS=[['交通飯店','https://naver.me/xQJ8In3f','--sky'],['吃','https://naver.me/xpjWxSam','--coral'],['景點','https://naver.me/GjyZwjky','--green'],['逛街','https://naver.me/F3EfRFIG','--yellow']];
+$('#maps').innerHTML=MAPS.map(m=>`<a href="${m[1]}" target="_blank" rel="noopener" style="background:var(${m[2]})">🗺️ ${m[0]}<small>Naver 地圖</small></a>`).join('');
+const SHOP=[
+['明洞','--coral',[['OLIVE YOUNG 明洞旗艦店','10:00–22:30','53 Myeongdong-gil'],['樂天免稅店明洞總店','09:30–20:00','樂天百貨本店 9–12 樓'],['新世界免稅店明洞店','週一至四 10:30–20:00・週五至日 10:30–20:30','新世界百貨本店 8–12 樓'],['大創明洞總店','10:00–22:00','43 Myeongdong-gil'],['MIMILINE 明洞店・服飾雜貨','09:00–23:00','退溪路 123 號 2–4 樓'],['NYUNYU 明洞店・服飾雜貨','09:00–22:45','Myeongdong 4-gil 22，1–4 樓']]],
+['聖水','--sky',[['dasique cafe・咖啡廳','11:00–20:00（樓下旗艦店週一至五 11:00–20:30、週末 11:00–21:00）','6 Yeonmujang 5-gil（2F）'],['Verish 聖水旗艦店・服飾','11:00–22:00','36 Yeonmujang-gil（1–2F）'],['ept 聖水・鞋子','週一至三 11:00–20:00・週四至日 11:00–21:00','4-1 Yeonmujang 17-gil（1F）'],['MARITHÉ FRANÇOIS GIRBAUD・服飾','11:30–21:00','16-2 Yeonmujang-gil（B1）'],['hetras 聖水・香氛化妝品','11:00–22:00','68 Yeonmujang-gil'],['Olens 聖水・隱形眼鏡','10:00–22:00','29-1 Yeonmujang-gil'],['OLENS 聖水站店','10:00–22:00','12 Yeonmujang 7-gil（102 號）'],['OLENS 聖水 MEGA 店','10:00–22:00','65 Seongsui-ro（1F 102 號）']]],
+['弘大','--green',[['EPT・鞋子','11:00–23:00','Dongmak-ro 7-gil 62，1F'],['MARITHÉ FRANÇOIS GIRBAUD・服飾','11:30–21:00','Jandari-ro 27，2F'],['Hetras・化妝品','11:00–22:30','189 Yanghwa-ro'],['OLens・隱形眼鏡','11:00–22:30','Jandari-ro 2-gil 24，1F'],['Olens vision center','10:30–22:30','Yanghwa-ro 18-gil 15，1F'],['OLens（LG Palace Building）','10:30–22:30','156 Yanghwa-ro'],['OLENS 弘大延南店','10:30–22:30','37 Yanghwa-ro 21-gil'],['大創 弘大 2 號店','10:00–22:00','182 Yanghwa-ro']]]
+];
+$('#shopWrap').innerHTML=SHOP.map((s,i)=>`<details class="shop" ${i===0?'open':''}><summary style="--c:var(${s[1]})">${s[0]}（${s[2].length} 間）</summary><div class="items">${s[2].map(x=>`<div class="it"><b>${x[0]}</b><span>🕓 ${x[1]}</span><span>📍 ${x[2]}</span></div>`).join('')}</div></details>`).join('');
+// today shortcut
+let tt;
+function toast(msg){const e=$('#toast');e.textContent=msg;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2600)}
+$('#todayBtn').onclick=()=>{
+ const n=new Date(),k=(n.getMonth()+1)+'/'+n.getDate(),i=DAYS.findIndex(D=>D.d===k);
+ show(i<0?0:i);
+ $('#days').scrollIntoView({behavior:'smooth',block:'start'});
+ if(i<0){const first=Date.parse('2026-12-07T00:00:00+08:00'),last=Date.parse('2026-12-12T00:00:00+08:00');toast(Date.now()<first?'旅程還沒開始，先看 Day 1 ❄':'旅程已經結束了，回顧 Day 1 ❄')}
+ else toast('Day '+(i+1)+'｜'+DAYS[i].d+' '+DAYS[i].n);
+};
+// countdown (Taiwan time, UTC+8)
+const target=Date.parse('2026-12-07T03:00:00+08:00');
+function tick(){let s=Math.floor((target-Date.now())/1000);if(s<=0){$('#cdnote').textContent='出發囉！玩得開心 ❄';['d','h','m','s'].forEach(k=>$('#'+k).textContent='0');return}
+ $('#d').textContent=Math.floor(s/86400);$('#h').textContent=Math.floor(s%86400/3600);$('#m').textContent=Math.floor(s%3600/60);$('#s').textContent=s%60}
+tick();setInterval(tick,1000);
+</script>
+</body>
+</html>
